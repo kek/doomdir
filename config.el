@@ -778,7 +778,10 @@
      ("H-p"     projectile-find-file-dwim)
      ("H-o"     find-file)
      ("H-d"     dired)
-     ("H-t"     +treemacs/toggle)
+     ("H-T"     +treemacs/toggle)
+     ("H-t"     treemacs-select-window)
+     ("H-e"     treemacs-find-file)
+     ("H-f"     treemacs-follow-mode)
 
      ("M-p"     backward-paragraph)
      ("M-n"     forward-paragraph)
