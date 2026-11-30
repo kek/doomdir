@@ -685,6 +685,9 @@
 
   (define-key global-map (kbd "§") doom-leader-map)
   (define-key doom-leader-map (kbd "§") #'projectile-find-file-dwim)
+  ;; The laptop's Copilot key arrives as F24 (keyd + mymosh.xkb in
+  ;; ~/src/config); make it a second leader key.
+  (define-key global-map (kbd "<f24>") doom-leader-map)
   (global-set-key (kbd "½") #'+ghostel/toggle)
   
   ;; (setq doom-leader-alt-key "§")
@@ -767,23 +770,9 @@
   (define-key emacs-lisp-mode-map (kbd "C-M-ö") #'sp-forward-slurp-sexp)
   (define-key emacs-lisp-mode-map (kbd "C-M-ä") #'sp-forward-barf-sexp)
 
-  ;; GTK3/Wayland drops real Hyper: decode xremap's per-key F20 prefix.
-  (when (eq system-type 'gnu/linux)
-    (load! "hyper-wayland"))
-
   (magic-table
    `(global-set-key (kbd (,v 0)) (, v 1))
-   '(("H-s"     save-buffer)
-     ("H-r"     revert-buffer)
-     ("H-p"     projectile-find-file-dwim)
-     ("H-o"     find-file)
-     ("H-d"     dired)
-     ("H-T"     +treemacs/toggle)
-     ("H-t"     treemacs-select-window)
-     ("H-e"     treemacs-find-file)
-     ("H-f"     treemacs-follow-mode)
-
-     ("M-p"     backward-paragraph)
+   '(("M-p"     backward-paragraph)
      ("M-n"     forward-paragraph)
      ("<f2>"    save-buffer)
      ("<f11>"   toggle-frame-fullscreen)
