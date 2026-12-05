@@ -524,6 +524,18 @@
     (treesit-install-language-grammar 'kdl))
   (setq kdl-ts-mode-indent-offset 4))
 
+(add-to-list 'auto-mode-alist '("\\.nu\\'" . nushell-ts-mode))
+(add-to-list 'interpreter-mode-alist '("nu" . nushell-ts-mode))
+
+(after! treesit
+  (add-to-list 'treesit-language-source-alist
+               '(nu "https://github.com/nushell/tree-sitter-nu")))
+
+(after! nushell-ts-mode
+  (unless (treesit-language-available-p 'nu)
+    ;; compile the treesit grammar file the first time
+    (treesit-install-language-grammar 'nu)))
+
 (after! flycheck
   (map! :leader
         (:prefix-map ("c" . "code")

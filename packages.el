@@ -103,3 +103,4 @@
 ;;   (elixir-mode . lsp)
 ;;   :init
 ;;   (add-to-list 'exec-path "~/src/elixir-ls/release"))
+(package! nushell-ts-mode) ; Nushell scripts, via the built-in treesit
