@@ -81,6 +81,10 @@
                               '("pi")))
         pilish-project-trust-policy 'default))
 
+(use-package! micropub
+  :load-path "~/src/homepage/tools/emacs"
+  :commands (micropub-list micropub-new micropub-open))
+
 (use-package himalaya
   :if (file-exists-p "~/src/x/himalaya-emacs")
   :load-path "~/src/x/himalaya-emacs")
