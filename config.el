@@ -536,6 +536,16 @@
     ;; compile the treesit grammar file the first time
     (treesit-install-language-grammar 'nu)))
 
+;; `envrc-global-mode' loops over a snapshot of `buffer-list'. With `envrc-async'
+;; nil it blocks on direnv inside that loop, and any buffer killed meanwhile (e.g.
+;; by native compilation finishing) aborts it with "Selecting deleted buffer".
+;; So don't wait during the loop; opening a file still waits for direnv as usual.
+(after! envrc
+  (defadvice! my/envrc-global-mode-dont-block-a (fn &rest args)
+    :around #'envrc-global-mode
+    (let ((envrc-async t))
+      (apply fn args))))
+
 (after! flycheck
   (map! :leader
         (:prefix-map ("c" . "code")
