@@ -89,6 +89,37 @@
   :if (file-exists-p "~/src/x/himalaya-emacs")
   :load-path "~/src/x/himalaya-emacs")
 
+(defun my/himalaya-open-account (account)
+  "Open the default Himalaya folder for ACCOUNT."
+  (require 'himalaya)
+  (setq himalaya-account account
+        himalaya-folder nil
+        himalaya-page 1)
+  (himalaya))
+
+(defun my/himalaya-kalle ()
+  "Open the Kalle account in Himalaya."
+  (interactive)
+  (my/himalaya-open-account "kalle"))
+
+(defun my/himalaya-gmail ()
+  "Open the Gmail account in Himalaya."
+  (interactive)
+  (my/himalaya-open-account "gmail"))
+
+(global-set-key (kbd "C-c h") #'himalaya)
+
+(after! himalaya
+  (define-key himalaya-list-envelopes-mode-map (kbd "G") #'my/himalaya-gmail)
+  (define-key himalaya-list-envelopes-mode-map (kbd "K") #'my/himalaya-kalle)
+  (after! which-key
+    (which-key-add-keymap-based-replacements himalaya-list-envelopes-mode-map
+      "G" "Open Gmail account"
+      "K" "Open Kalle account")))
+
+(after! which-key
+  (which-key-add-key-based-replacements "C-c h" "Himalaya"))
+
 (setq my-is-wsl (and (equal (system-name) "potato")
                      (equal system-type 'gnu/linux))
       my-is-mac (equal system-type 'darwin)
