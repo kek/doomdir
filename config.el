@@ -811,7 +811,7 @@
      ("C-M-å"   projectile-find-file-dwim)
      ("M-å"     (lambda () "invalidate cache and find file" (interactive)
                   (projectile-invalidate-cache nil)
-                  (projectile-find-file-dwim)))
+                  (projectile-find-file)))
      ("M-Å"     projectile-find-file)
 
      ("C-å"     (lambda () "next (all) window" (interactive)
