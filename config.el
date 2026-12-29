@@ -928,6 +928,18 @@
     (my/apply-theme my/theme-style)))
 (add-hook 'after-make-frame-functions #'my/post-frame-making-hook)
 
+;; Rill (~/src/rill) draws only a border, but river cannot tell GTK to leave out
+;; its title bar as niri does. Per frame, because the daemon outlives a session.
+(defun my/hide-title-bar-in-rill (frame)
+  "Turn off the title bar of FRAME if it is shown by the rill window manager."
+  (when (and (eq (framep frame) 'pgtk)
+             ;; Frames from emacsclient bring their own environment.
+             (equal (getenv "RIVER_WM" (and (frame-parameter frame 'environment) frame))
+                    "rill"))
+    (set-frame-parameter frame 'undecorated t)))
+(add-hook 'after-make-frame-functions #'my/hide-title-bar-in-rill)
+(mapc #'my/hide-title-bar-in-rill (frame-list))
+
 ;; (setenv "GOROOT" "~/.local/share/mise/installs/go/latest")
 ;; (setenv "GOPATH" "~/go/bin")
 
