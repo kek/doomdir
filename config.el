@@ -499,7 +499,15 @@
 
   (advice-add 'lsp--on-notification :before-until #'ak-lsp-ignore-semgrep-rulesRefreshed)
   (setq lsp-client-packages        
-        (delq 'lsp-ts-query lsp-client-packages)))
+        (delq 'lsp-ts-query lsp-client-packages))
+
+  ;; Generated trees that lsp-mode doesn't ignore by default: Gondolin's
+  ;; per-project VM state in ~/src/config, Gleam's build output, and
+  ;; installed Emacs packages.
+  (dolist (dir '("[/\\\\]gondolin[/\\\\]state\\'"
+                 "[/\\\\]build[/\\\\]\\(?:dev\\|packages\\)\\'"
+                 "[/\\\\]elpa\\'"))
+    (add-to-list 'lsp-file-watch-ignored-directories dir)))
 
 ;; https://emacs.stackexchange.com/questions/35392/result-of-arithmetic-evaluation-in-buffer-not-echo-area
 (defun eval-and-substitute-last-sexp ()
