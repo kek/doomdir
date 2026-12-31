@@ -916,9 +916,12 @@
   (with-selected-frame frame
     (message "¡¡¡ New frame !!!")
     (scroll-bar-mode 0)
-    (let ((font-size my-preferred-font-size))
-      (setq doom-font (font-spec :family "Hack Nerd Font Mono" :size font-size)
-            doom-big-font (font-spec :family "Hack Nerd Font Mono" :size (+ font-size 4))
+    (let ((font-size my-preferred-font-size)
+          (family (if (equal system-type 'windows-nt)
+                      "Hack Nerd Font Mono"
+                    "FiraCode Nerd Font Mono")))
+      (setq doom-font (font-spec :family family :size font-size)
+            doom-big-font (font-spec :family family :size (+ font-size 4))
             doom-theme (my-choose-theme))) ; doom-acario-light
     (doom/reload-font)
     (doom/reload-theme)
